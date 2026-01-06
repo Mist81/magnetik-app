@@ -83,62 +83,87 @@ export default function AccountSettings() {
         <ScrollView style={[styles.container, { backgroundColor: theme.background }]}>
             <Stack.Screen options={{ title: 'Account Settings', headerTitleStyle: { color: theme.text } }} />
 
+            <View style={styles.header}>
+                <View style={[styles.avatarPlaceholder, { backgroundColor: theme.card }]}>
+                    <FontAwesome name="user" size={40} color={theme.tabIconDefault} />
+                </View>
+                <Text style={[styles.headerEmail, { color: theme.tabIconDefault }]}>{user?.email}</Text>
+            </View>
+
             <View style={styles.content}>
-                <View style={styles.inputGroup}>
-                    <Text style={[styles.label, { color: theme.tabIconDefault }]}>FULL NAME</Text>
-                    <TextInput
-                        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
-                        value={fullName}
-                        onChangeText={setFullName}
-                        placeholder="Your Name"
-                        placeholderTextColor={theme.tabIconDefault}
-                    />
-                </View>
-
-                <View style={styles.inputGroup}>
-                    <Text style={[styles.label, { color: theme.tabIconDefault }]}>USERNAME</Text>
-                    <TextInput
-                        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
-                        value={username}
-                        onChangeText={setUsername}
-                        placeholder="username"
-                        placeholderTextColor={theme.tabIconDefault}
-                        autoCapitalize="none"
-                    />
-                </View>
-
-                <View style={styles.inputGroup}>
-                    <Text style={[styles.label, { color: theme.tabIconDefault }]}>BIO</Text>
-                    <TextInput
-                        style={[styles.input, styles.textArea, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
-                        value={bio}
-                        onChangeText={setBio}
-                        placeholder="Tell the world about yourself..."
-                        placeholderTextColor={theme.tabIconDefault}
-                        multiline
-                        numberOfLines={4}
-                    />
-                </View>
-
-                <View style={styles.inputGroup}>
-                    <Text style={[styles.label, { color: theme.tabIconDefault }]}>ACCOUNT TYPE</Text>
-                    <View style={styles.roleContainer}>
-                        {['Creator', 'Connector'].map((role) => (
-                            <TouchableOpacity
-                                key={role}
-                                style={[
-                                    styles.roleButton,
-                                    { borderColor: theme.border },
-                                    userType === role && { backgroundColor: theme.tint, borderColor: theme.tint }
-                                ]}
-                                onPress={() => setUserType(role)}
-                            >
-                                <Text style={[styles.roleText, { color: userType === role ? '#fff' : theme.text }]}>
-                                    {role}
-                                </Text>
-                            </TouchableOpacity>
-                        ))}
+                <View style={styles.section}>
+                    <Text style={[styles.sectionTitle, { color: theme.tint }]}>Profile Information</Text>
+                    <View style={styles.inputGroup}>
+                        <Text style={[styles.label, { color: theme.tabIconDefault }]}>FULL NAME</Text>
+                        <TextInput
+                            style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
+                            value={fullName}
+                            onChangeText={setFullName}
+                            placeholder="Your Name"
+                            placeholderTextColor={theme.tabIconDefault}
+                        />
                     </View>
+
+                    <View style={styles.inputGroup}>
+                        <Text style={[styles.label, { color: theme.tabIconDefault }]}>USERNAME</Text>
+                        <TextInput
+                            style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
+                            value={username}
+                            onChangeText={setUsername}
+                            placeholder="username"
+                            placeholderTextColor={theme.tabIconDefault}
+                            autoCapitalize="none"
+                        />
+                    </View>
+
+                    <View style={styles.inputGroup}>
+                        <Text style={[styles.label, { color: theme.tabIconDefault }]}>BIO</Text>
+                        <TextInput
+                            style={[styles.input, styles.textArea, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
+                            value={bio}
+                            onChangeText={setBio}
+                            placeholder="Tell the world about yourself..."
+                            placeholderTextColor={theme.tabIconDefault}
+                            multiline
+                            numberOfLines={4}
+                        />
+                    </View>
+                </View>
+
+                <View style={styles.section}>
+                    <Text style={[styles.sectionTitle, { color: theme.tint }]}>Account Details</Text>
+                    <View style={styles.inputGroup}>
+                        <Text style={[styles.label, { color: theme.tabIconDefault }]}>EMAIL</Text>
+                        <TextInput
+                            style={[styles.input, { backgroundColor: theme.card, color: theme.tabIconDefault, borderColor: theme.border }]}
+                            value={user?.email}
+                            editable={false}
+                        />
+                    </View>
+
+                    <View style={styles.inputGroup}>
+                        <Text style={[styles.label, { color: theme.tabIconDefault }]}>PHONE</Text>
+                        <TextInput
+                            style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }]}
+                            placeholder="+1 (555) 000-0000"
+                            placeholderTextColor={theme.tabIconDefault}
+                        />
+                    </View>
+                </View>
+
+                <View style={styles.section}>
+                    <Text style={[styles.sectionTitle, { color: theme.tint }]}>Subscription</Text>
+                    <TouchableOpacity
+                        style={[styles.premiumCard, { backgroundColor: '#FFD70020', borderColor: '#FFD700' }]}
+                        onPress={() => Alert.alert('Magnetik Gold', 'Upgrade to see who likes you and get unlimited swipes!')}
+                    >
+                        <FontAwesome name="star" size={24} color="#FFD700" />
+                        <View style={styles.premiumText}>
+                            <Text style={[styles.premiumTitle, { color: theme.text }]}>Magnetik Basic</Text>
+                            <Text style={[styles.premiumSubtitle, { color: theme.tabIconDefault }]}>Upgrade to Gold for more features</Text>
+                        </View>
+                        <FontAwesome name="chevron-right" size={14} color="#FFD700" />
+                    </TouchableOpacity>
                 </View>
 
                 <TouchableOpacity
@@ -152,6 +177,18 @@ export default function AccountSettings() {
                         <Text style={styles.saveButtonText}>Save Changes</Text>
                     )}
                 </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={[styles.logoutButton, { borderColor: theme.border }]}
+                    onPress={() => {
+                        Alert.alert('Sign Out', 'Are you sure?', [
+                            { text: 'Cancel', style: 'cancel' },
+                            { text: 'Sign Out', style: 'destructive', onPress: () => router.replace('/onboarding') }
+                        ]);
+                    }}
+                >
+                    <Text style={[styles.logoutText, { color: '#FF4444' }]}>Sign Out</Text>
+                </TouchableOpacity>
             </View>
         </ScrollView>
     );
@@ -161,14 +198,40 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
+    header: {
+        alignItems: 'center',
+        paddingVertical: 32,
+    },
+    avatarPlaceholder: {
+        width: 80,
+        height: 80,
+        borderRadius: 40,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 12,
+    },
+    headerEmail: {
+        fontSize: 14,
+        fontWeight: '500',
+    },
     content: {
         padding: 20,
     },
+    section: {
+        marginBottom: 32,
+    },
+    sectionTitle: {
+        fontSize: 12,
+        fontWeight: '800',
+        marginBottom: 16,
+        letterSpacing: 1.5,
+        textTransform: 'uppercase',
+    },
     inputGroup: {
-        marginBottom: 25,
+        marginBottom: 20,
     },
     label: {
-        fontSize: 12,
+        fontSize: 10,
         fontWeight: 'bold',
         marginBottom: 8,
         letterSpacing: 1,
@@ -177,45 +240,57 @@ const styles = StyleSheet.create({
         height: 50,
         borderRadius: 12,
         paddingHorizontal: 15,
-        fontSize: 16,
+        fontSize: 15,
         borderWidth: 1,
     },
     textArea: {
-        height: 100,
+        height: 80,
         paddingTop: 12,
         textAlignVertical: 'top',
     },
-    roleContainer: {
+    premiumCard: {
         flexDirection: 'row',
-        gap: 12,
-    },
-    roleButton: {
-        flex: 1,
-        height: 45,
-        borderRadius: 10,
-        justifyContent: 'center',
         alignItems: 'center',
+        padding: 16,
+        borderRadius: 16,
         borderWidth: 1,
+        marginTop: 8,
     },
-    roleText: {
-        fontWeight: '600',
+    premiumText: {
+        flex: 1,
+        marginLeft: 16,
+    },
+    premiumTitle: {
+        fontSize: 16,
+        fontWeight: '700',
+    },
+    premiumSubtitle: {
+        fontSize: 12,
+        marginTop: 2,
     },
     saveButton: {
         height: 55,
-        borderRadius: 15,
+        borderRadius: 20,
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 20,
-        marginBottom: 40,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
-        shadowRadius: 5,
-        elevation: 5,
+        marginTop: 10,
     },
     saveButtonText: {
         color: '#fff',
-        fontSize: 18,
-        fontWeight: 'bold',
+        fontSize: 16,
+        fontWeight: '700',
+    },
+    logoutButton: {
+        height: 55,
+        borderRadius: 20,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 16,
+        borderWidth: 1,
+        marginBottom: 40,
+    },
+    logoutText: {
+        fontSize: 16,
+        fontWeight: '700',
     },
 });

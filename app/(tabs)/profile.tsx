@@ -40,8 +40,16 @@ export default function ProfileScreen() {
 
     const handleSettingPress = (item: string) => {
         console.log('Setting pressed:', item);
-        if (item === 'Account') {
-            router.push('/settings/account');
+        const routeMap: { [key: string]: string } = {
+            'Account': '/settings/account',
+            'Privacy': '/settings/privacy',
+            'Notifications': '/settings/notifications',
+            'Help & Support': '/settings/help',
+        };
+
+        const route = routeMap[item];
+        if (route) {
+            router.push(route as any);
         } else {
             Alert.alert(item, 'This feature is coming soon!');
         }
